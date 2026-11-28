@@ -19,6 +19,22 @@ const NUMEROS = (t: <V>(pt: V, en: V) => V): { valor: string; rotulo: string }[]
   { valor: t("Jul–Jan", "Jul–Jan"), rotulo: t("Temporada de vento forte", "Strong wind season") },
 ];
 
+// Fotos de câmera recebidas em 2026-11-27: quem acompanha o aluno na água
+const NA_AGUA = [
+  {
+    src: "/fotos/instrutor-ts-sorriso.webp",
+    menor: "/fotos/instrutor-ts-sorriso-800.webp",
+    alt: ["Instrutor da TS rindo na praia do Cumbuco, com a lycra amarela da escola", "TS instructor laughing on Cumbuco beach in the school's yellow rash guard"],
+    legenda: ["Instrutor da TS", "TS instructor"],
+  },
+  {
+    src: "/fotos/aluno-capacete-pb.webp",
+    menor: "/fotos/aluno-capacete-pb-800.webp",
+    alt: ["Retrato em preto e branco de um aluno de capacete olhando para a kite", "Black and white portrait of a student in a helmet looking up at the kite"],
+    legenda: ["Aluno em aula", "Student in a lesson"],
+  },
+] as const;
+
 const IRMAOS = [
   { nome: "Set Teixeira", foto: "/fotos/set.webp" },
   { nome: "Tomás Teixeira", foto: "/fotos/tomas.webp" },
@@ -91,6 +107,40 @@ export default function PorQueTs() {
               {t("Desde criança no mar do Cumbuco, onde cresceram e competiram.", "In the Cumbuco sea since childhood, where they grew up and competed.")}
             </p>
           </div>
+        </div>
+
+        {/* Na água: texto e as duas fotos em 2:3, a proporção delas (nada é cortado) */}
+        <div className="mt-20 grid grid-cols-2 gap-x-3 gap-y-10 border-t border-white/20 pt-14 sm:gap-x-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-x-10">
+          <div className="col-span-2 lg:col-span-1 lg:pb-16">
+            <p className="rotulo">{t("Na água", "On the water")}</p>
+            <h3 className="titulo mt-4 text-[1.9rem] sm:text-[2.5rem]">
+              {t("Do lado do aluno", "Right beside you")} <span className="suave">{t("da areia à água", "from the sand to the sea")}</span>
+            </h3>
+            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/85 sm:text-base">
+              {t(
+                "Instrutores qualificados, equipamento North e um plano feito para o seu nível: é assim que a TS forma kitesurfistas no Cumbuco.",
+                "Qualified instructors, North equipment and a plan built for your level: that's how TS turns students into kitesurfers in Cumbuco.",
+              )}
+            </p>
+          </div>
+          {NA_AGUA.map((f) => (
+            <figure key={f.src} className="group">
+              <div className="aspect-[2/3] overflow-hidden rounded-cartao bg-ceu">
+                <img
+                  src={f.src}
+                  srcSet={`${f.menor} 800w, ${f.src} 1400w`}
+                  sizes="(min-width: 1024px) 30vw, 46vw"
+                  alt={t(f.alt[0], f.alt[1])}
+                  width={1400}
+                  height={2100}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+                />
+              </div>
+              <figcaption className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/85">{t(f.legenda[0], f.legenda[1])}</figcaption>
+            </figure>
+          ))}
         </div>
 
         <ul className="mt-20 grid grid-cols-2 border-t border-white/20 lg:grid-cols-4">

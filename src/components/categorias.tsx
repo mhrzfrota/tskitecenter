@@ -11,6 +11,8 @@ type Categoria = {
   src?: string;
   /** object-position da foto no card (o card tem altura fixa e cresce no hover) */
   posicao?: string;
+  /** Versão de 800 px para o celular (fotos de câmera, 2026-11-27) */
+  srcSet?: string;
   botao: string;
   href: string;
   externo?: boolean;
@@ -31,8 +33,10 @@ const CATEGORIAS = (t: <T>(pt: T, en: T) => T): Categoria[] => [
       "Do primeiro velejo ao avançado. A gente avalia você antes e monta o plano. Iniciante faz o curso de 10h.",
       "From your first ride to advanced. We assess you first and build the plan. Beginners take the 10-hour course.",
     ),
-    foto: t("Instrutor e aluno com o kite North Reach na areia do Cumbuco", "Instructor and student with a North Reach kite on Cumbuco beach"),
-    src: "/fotos/aula-kite-reach.webp",
+    foto: t("Aluno de capacete da TS segurando a barra do kite na praia do Cumbuco, com o mar atrás", "Student in a TS helmet holding the kite bar on Cumbuco beach, with the sea behind"),
+    src: "/fotos/aula-aluno-barra.webp",
+    srcSet: "/fotos/aula-aluno-barra-800.webp 800w, /fotos/aula-aluno-barra.webp 1400w",
+    posicao: "50% 32%",
     botao: t("Reservar aula", "Book a lesson"),
     href: "#reservar",
   },
@@ -55,9 +59,10 @@ const CATEGORIAS = (t: <T>(pt: T, en: T) => T): Categoria[] => [
       "Circuito dos Ventos: viagem guiada pelo litoral cearense, velejando de spot em spot.",
       "Circuito dos Ventos: a guided trip along the Ceará coast, riding from spot to spot.",
     ),
-    foto: t("Instrutor e aluno com a kite no ar na beira do mar, prancha na areia", "Instructor and student with the kite in the air at the water's edge, board on the sand"),
-    src: "/fotos/aula-kite-praia.webp",
-    posicao: "30% 55%",
+    foto: t("Kitesurfista segurando a barra na areia, de frente para o mar cheio de kites", "Kitesurfer holding the bar on the sand, facing a sea full of kites"),
+    src: "/fotos/kite-trip-barra-mar.webp",
+    srcSet: "/fotos/kite-trip-barra-mar-800.webp 800w, /fotos/kite-trip-barra-mar.webp 1400w",
+    posicao: "50% 50%",
     botao: t("Saiba mais", "Learn more"),
     href: linkWhatsApp(t("Olá! Quero saber sobre a Kite Trip, o Circuito dos Ventos.", "Hi! I'd like to know about the Kite Trip (Circuito dos Ventos).")),
     externo: true,
@@ -81,9 +86,10 @@ const CATEGORIAS = (t: <T>(pt: T, en: T) => T): Categoria[] => [
       "Kites, pranchas e acessórios com a parceria North Kiteboarding, e quem entende para indicar.",
       "Kites, boards and accessories through our North Kiteboarding partnership, with experts to advise you.",
     ),
-    foto: t("Kite Duotone aberto no gramado, perto da praia", "Duotone kite laid out on the lawn by the beach"),
-    src: "/fotos/loja-kite-gramado.webp",
-    posicao: "45% 60%",
+    foto: t("Kite North Reach no céu azul do Cumbuco", "North Reach kite against the blue Cumbuco sky"),
+    src: "/fotos/loja-north-reach-ceu.webp",
+    srcSet: "/fotos/loja-north-reach-ceu-800.webp 800w, /fotos/loja-north-reach-ceu.webp 1400w",
+    posicao: "50% 50%",
     botao: t("Ver produtos", "See products"),
     href: "#loja",
   },
@@ -107,7 +113,15 @@ function Card({ c, destaque, revelar, className = "" }: { c: Categoria; destaque
       >
         {/* Foto ocupando o card inteiro, com zoom lento no hover */}
         <div className="absolute inset-0 -z-10 transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06] motion-reduce:transition-none">
-          <Foto tom="ceu" aviso="topo" descricao={c.foto} src={c.src} posicao={c.posicao} />
+          <Foto
+            tom="ceu"
+            aviso="topo"
+            descricao={c.foto}
+            src={c.src}
+            srcSet={c.srcSet}
+            sizes={destaque ? "(min-width: 768px) 55vw, 90vw" : "(min-width: 768px) 36vw, 90vw"}
+            posicao={c.posicao}
+          />
         </div>
         <div
           aria-hidden

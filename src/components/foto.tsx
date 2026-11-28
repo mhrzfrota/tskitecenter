@@ -7,6 +7,9 @@ type Props = {
   src?: string;
   /** object-position, para escolher o que fica no quadro quando o card corta a foto */
   posicao?: string;
+  /** Versões da mesma foto por largura ("a-800.webp 800w, a.webp 1400w"): o celular baixa a menor */
+  srcSet?: string;
+  sizes?: string;
   className?: string;
   /** `ceu` para os painéis grandes com texto branco por cima */
   tom?: "claro" | "ceu";
@@ -32,10 +35,10 @@ const AVISO = {
   nenhum: "items-center [&>div]:hidden",
 };
 
-export default function Foto({ descricao, src, posicao, className = "", tom = "claro", aviso = "centro" }: Props) {
+export default function Foto({ descricao, src, posicao, srcSet, sizes, className = "", tom = "claro", aviso = "centro" }: Props) {
   const { t } = useIdioma();
   if (src) {
-    return <img src={src} alt={descricao} loading="lazy" decoding="async" style={posicao ? { objectPosition: posicao } : undefined} className={`h-full w-full object-cover ${className}`} />;
+    return <img src={src} srcSet={srcSet} sizes={srcSet ? sizes : undefined} alt={descricao} loading="lazy" decoding="async" style={posicao ? { objectPosition: posicao } : undefined} className={`h-full w-full object-cover ${className}`} />;
   }
   const ceu = tom === "ceu";
   return (
